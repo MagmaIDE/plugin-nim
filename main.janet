@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "nim" "treesitter")
-(semantic/register-provider "nim" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 
 (major-mode/define "nim-mode"
@@ -16,8 +14,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "nim" {:command "nimpretty" :args @["--out:/dev/stdout"]})
 
 # ── Test detection (unittest `test "...":`) & run-gutter ─────────────────────
 
@@ -75,3 +71,5 @@
 (keymap/set "g t" "lsp-type-definition" :nim-mode)
 (keymap/set "space c t" "nim-run-test-at-cursor" :nim-mode)
 (keymap/set "space c r" "nim-run-current-file" :nim-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))

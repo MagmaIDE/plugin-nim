@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["nim"]
    :extensions {"nim" ["nim" "nims" "nimble"]}
-   :lsp {"nim" {:markers ["*.nimble" "nim.cfg" "config.nims"] :single-file true}}
    :toolchain {:id "nim.nimble"
                :language "nim"
                :detect ["*.nimble" "nim.cfg"]
